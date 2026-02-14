@@ -1,0 +1,47 @@
+<odoo>
+    <record id="view_partner_form_fidelizacion" model="ir.ui.view">
+        <field name="name">res.partner.form.fidelizacion</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Membresía" name="membresia">
+                    <group>
+                        <group string="Fidelización">
+                            <field name="codigo"/>
+                            <field name="fidelidad"/>
+                        </group>
+                        <group string="Zodiaco">
+                            <field name="nacimiento"/>
+                            <field name="animal"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_partner_tree_fidelizacion" model="ir.ui.view">
+        <field name="name">res.partner.list.fidelizacion</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='complete_name']" position="after">
+                <field name="fidelidad" decoration-info="fidelidad in ['Premium', 'Gold']" widget="badge"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_partner_kanban_fidelizacion" model="ir.ui.view">
+        <field name="name">res.partner.kanban.fidelizacion</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.res_partner_kanban_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='display_name']" position="after">
+                <div class="fw-bold">
+                    <field name="codigo"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>
